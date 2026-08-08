@@ -63,7 +63,7 @@ See [SECURITY.md](SECURITY.md) for the responsible-use policy.
 Run instantly with [`uv`](https://docs.astral.sh/uv/) — no clone needed:
 
 ```bash
-uvx offsec-mcp        # runs the server (stdio)
+uvx offsec-mcp        # runs the server (stdio) — or: pip install offsec-mcp
 ```
 
 Or install from source:
