@@ -7,10 +7,10 @@
 Give Claude, Cursor, or any MCP client the ability to run reconnaissance, pull CVE
 intelligence, analyze JavaScript, and scan ports — **only against targets you're authorized to test.**
 
+[![CI](https://github.com/nadirzhon/offsec-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/nadirzhon/offsec-mcp/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-server-8A63D2)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/status-beta-brightgreen)
 
 </div>
 
