@@ -120,6 +120,8 @@ Agent: → recon_subdomains("example.com")      → 143 subdomains from CT logs
          www, api, staging, dev.example.com are live.
 ```
 
+See [`examples/sample_output.md`](examples/sample_output.md) for real tool output.
+
 ## Development
 
 ```bash
