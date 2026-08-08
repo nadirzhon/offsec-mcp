@@ -1,0 +1,49 @@
+[project]
+name = "offsec-mcp"
+version = "0.1.0"
+description = "MCP server that gives AI agents authorized-only offensive-security tools: recon, CVE intel, JS analysis, port scanning."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "nadirzhon" }]
+keywords = [
+    "mcp", "model-context-protocol", "security", "offensive-security",
+    "pentesting", "recon", "bug-bounty", "cve", "ai-agent", "claude",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "fastmcp>=2.3",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.6"]
+
+[project.scripts]
+offsec-mcp = "offsec_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/nadirzhon/offsec-mcp"
+Repository = "https://github.com/nadirzhon/offsec-mcp"
+Issues = "https://github.com/nadirzhon/offsec-mcp/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/offsec_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
