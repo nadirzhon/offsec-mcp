@@ -55,7 +55,7 @@ async def dns_lookup(domain: str) -> dict:
                 answers = [a["data"] for a in data.get("Answer", []) if "data" in a]
                 if answers:
                     records[rtype] = answers
-            except Exception:  # noqa: BLE001 - a single record type failing is non-fatal
+            except Exception:  # noqa: BLE001, S110 - a single record type failing is non-fatal
                 pass
 
         await asyncio.gather(*(one(t) for t in types))

@@ -46,11 +46,11 @@ async def port_scan(
         async with sem:
             try:
                 fut = asyncio.open_connection(host, port)
-                reader, writer = await asyncio.wait_for(fut, timeout=timeout)
+                _reader, writer = await asyncio.wait_for(fut, timeout=timeout)
                 writer.close()
                 try:
                     await writer.wait_closed()
-                except Exception:  # noqa: BLE001
+                except Exception:  # noqa: BLE001, S110 - best-effort socket close
                     pass
                 open_ports.append({"port": port, "service": _SERVICES.get(port, "unknown")})
             except (asyncio.TimeoutError, OSError):

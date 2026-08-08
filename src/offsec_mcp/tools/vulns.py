@@ -28,7 +28,7 @@ def _summarize(item: dict) -> dict:
     metrics = cve.get("metrics", {})
     score, severity, vector = None, None, None
     for ver in ("cvssMetricV31", "cvssMetricV30", "cvssMetricV2"):
-        if ver in metrics and metrics[ver]:
+        if metrics.get(ver):
             data = metrics[ver][0]["cvssData"]
             score = data.get("baseScore")
             severity = data.get("baseSeverity") or metrics[ver][0].get("baseSeverity")

@@ -10,19 +10,19 @@ import re
 
 import httpx
 
-from ..scope import _normalize, require_scope
+from ..scope import require_scope
 
 _UA = "offsec-mcp/0.1 (+https://github.com/nadirzhon/offsec-mcp)"
 _TIMEOUT = httpx.Timeout(20.0, connect=10.0)
 
 # --- tech fingerprints (header/body signals) --------------------------------
 _TECH = [
-    ("WordPress", re.compile(r"wp-content|wp-includes", re.I)),
-    ("Next.js", re.compile(r"__next|/_next/static", re.I)),
-    ("React", re.compile(r"react(?:\.production)?\.min\.js|data-reactroot", re.I)),
-    ("Vue.js", re.compile(r"vue(?:\.runtime)?\.min\.js|data-v-", re.I)),
-    ("Laravel", re.compile(r"laravel_session|XSRF-TOKEN", re.I)),
-    ("Django", re.compile(r"csrftoken|__admin__", re.I)),
+    ("WordPress", re.compile(r"wp-content|wp-includes", re.IGNORECASE)),
+    ("Next.js", re.compile(r"__next|/_next/static", re.IGNORECASE)),
+    ("React", re.compile(r"react(?:\.production)?\.min\.js|data-reactroot", re.IGNORECASE)),
+    ("Vue.js", re.compile(r"vue(?:\.runtime)?\.min\.js|data-v-", re.IGNORECASE)),
+    ("Laravel", re.compile(r"laravel_session|XSRF-TOKEN", re.IGNORECASE)),
+    ("Django", re.compile(r"csrftoken|__admin__", re.IGNORECASE)),
 ]
 
 # --- security headers we grade ----------------------------------------------
@@ -135,7 +135,7 @@ async def analyze_js(source: str) -> dict:
 
 
 def _title(html: str) -> str | None:
-    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
     return m.group(1).strip()[:200] if m else None
 
 
